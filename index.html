@@ -142,6 +142,38 @@
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
+    .study-overview {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start;
+      padding: 30px;
+    }
+    .study-overview h3 { font-size: 24px; margin: 12px 0 10px; line-height: 1.25; }
+    .study-overview .io-list {
+      margin: 14px 0 18px; padding-left: 18px; color: var(--muted); font-size: 14.5px;
+      display: grid; gap: 8px;
+    }
+    .study-overview .io-list strong { color: var(--text); }
+    .study-panel {
+      background: rgba(20, 26, 38, .55);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: grid; gap: 14px;
+    }
+    .study-panel h4 {
+      margin: 0; font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+      letter-spacing: .07em; color: var(--dim);
+    }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .mini-table th, .mini-table td {
+      padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top;
+    }
+    .mini-table th { color: var(--dim); font-family: var(--mono); font-size: 11.5px; font-weight: 600; }
+    .mini-table tr:last-child td { border-bottom: 0; }
+    .mini-table td strong { color: var(--accent); font-family: var(--mono); }
+    @media (max-width: 900px) {
+      .study-overview { grid-template-columns: 1fr; }
+    }
+
     .also { margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
     .also a { color: var(--accent); }
     .also a:hover { text-decoration: underline; }
@@ -214,23 +246,44 @@
       </div>
 
       <div class="subhead">VLA finetuning on TPU v6e vs H100</div>
-      <div class="grid2">
-        <a class="card" href="https://ykirpichev.github.io/alpamayo2-tpu-vs-h100/">
-          <span class="tag">VLA finetuning · TPU v6e vs H100</span>
-          <h3>Alpamayo 2 Edge on TPU v6e vs H100: 1-cam robotics and 6-cam AV</h3>
+      <div class="card study-overview">
+        <div>
+          <span class="tag">VLA finetuning · TPU v6e vs H100 · Dec 2026</span>
+          <h3>Alpamayo 2 Edge on Cloud TPU v6e vs NVIDIA H100: 1-cam robotics and 6-cam AV</h3>
           <p>
-            Supervised finetuning of NVIDIA's 2.6B vision-language-action models (1-camera robotics
-            vs 6-camera autonomous driving) on a single Cloud TPU v6e chip with TorchTPU and an
-            NVIDIA H100 80GB.
+            End-to-end supervised finetuning of NVIDIA's 2.6B vision-language-action models on a single
+            32 GB Cloud TPU v6e chip (TorchTPU) versus an NVIDIA H100 80GB, comparing training quality,
+            numerical convergence parity, throughput, latency breakdown, and multi-camera scaling.
           </p>
-          <div class="result">
-            <b>0.30× vs 0.16×</b>
-            <span>per-chip raw throughput ratio (6-cam AV vs 1-cam robotics), with 0.000135 final loss diff at GBS=64</span>
+          <ul class="io-list">
+            <li><strong>1-Cam Robotics (<code>Alpamayo2-Edge-Robotics</code>, 2.63B):</strong> <em>Input:</em> 8-frame front-camera history (<code>1,233</code> visual tokens, <code>L=1408</code>) + navigation goal. <em>Output:</em> 8 ego-frame waypoints <code>[forward_m, left_m, yaw_rad]</code> trained with flow-matching MSE.</li>
+            <li><strong>6-Cam AV (<code>Alpamayo2-Edge</code>, 2.65B):</strong> <em>Input:</em> 6 surround cameras × 22 frames (<code>2,892</code> visual tokens, <code>11,568</code> patches, <code>L=3584</code>) + ego pose history. <em>Output:</em> Chain-of-Causation reasoning text + 128 trajectory tokens (VLM CE) and 64-step 10 Hz unicycle controls <code>(accel, curvature)</code> (Action Expert flow-matching MSE).</li>
+            <li><strong>Systems takeaway:</strong> 6 cameras cut H100 throughput 3.56× (forced to <code>MB=1</code>) while TPU v6e-1 drops only 1.92× as heavier MXU compute amortizes host AdamW down to 8.3% of step time, narrowing per-chip throughput from 0.16× to 0.30× with exact convergence parity.</li>
+          </ul>
+          <div class="cta">
+            <a class="btn primary" href="https://ykirpichev.github.io/alpamayo2-tpu-vs-h100/">Read the full study →</a>
+            <a class="btn" href="https://ykirpichev.github.io/alpamayo2-tpu-vs-h100/#examples">Input &amp; output examples</a>
+            <a class="btn" href="https://github.com/ykirpichev/alpamayo2-tpu-vs-h100">Code &amp; 17 raw runs</a>
           </div>
-          <div class="meta">Dec 2026 · Alpamayo2-Edge &amp; Robotics · 17 runs · BF16 + FP32 master</div>
+        </div>
+
+        <div class="study-panel">
+          <h4>Measured overview (17 runs · BF16 + FP32 master)</h4>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Metric</th><th>1-Cam Robotics</th><th>6-Cam AV</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Visual tokens / seq</td><td>1,233 / L=1,408</td><td>2,892 / L=3,584</td></tr>
+              <tr><td>H100 80GB best</td><td><strong>10.24</strong> samp/s</td><td><strong>2.91</strong> samp/s</td></tr>
+              <tr><td>TPU v6e-1 best</td><td><strong>1.67</strong> raw · 2.38 proj</td><td><strong>0.87</strong> samp/s (GBS=64)</td></tr>
+              <tr><td>TPU / H100 ratio</td><td><strong>0.16×</strong> raw (0.23× proj)</td><td><strong>0.30×</strong> direct</td></tr>
+              <tr><td>XLA compile gain</td><td><strong>+12.9%</strong> fwd+bwd</td><td><strong>+32.7%</strong> fwd+bwd</td></tr>
+              <tr><td>Final loss parity</td><td><strong>0.0007</strong> diff (GBS=64)</td><td><strong>0.000135</strong> diff (GBS=64)</td></tr>
+            </tbody>
+          </table>
           <div class="caveat">Procedural episodes match official camera resolutions and visual token budgets; closed-loop simulator accuracy is not evaluated.</div>
-          <div class="more">Read the study →</div>
-        </a>
+        </div>
       </div>
 
       <div class="subhead">RL and distillation on TPU v6e</div>
