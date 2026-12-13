@@ -213,6 +213,26 @@
         <p>Grouped by topic.</p>
       </div>
 
+      <div class="subhead">VLA finetuning on TPU v6e vs H100</div>
+      <div class="grid2">
+        <a class="card" href="https://ykirpichev.github.io/alpamayo2-tpu-vs-h100/">
+          <span class="tag">VLA finetuning · TPU v6e vs H100</span>
+          <h3>Alpamayo 2 Edge on TPU v6e vs H100: 1-cam robotics and 6-cam AV</h3>
+          <p>
+            Supervised finetuning of NVIDIA's 2.6B vision-language-action models (1-camera robotics
+            vs 6-camera autonomous driving) on a single Cloud TPU v6e chip with TorchTPU and an
+            NVIDIA H100 80GB.
+          </p>
+          <div class="result">
+            <b>0.30× vs 0.16×</b>
+            <span>per-chip raw throughput ratio (6-cam AV vs 1-cam robotics), with 0.000135 final loss diff at GBS=64</span>
+          </div>
+          <div class="meta">Dec 2026 · Alpamayo2-Edge &amp; Robotics · 17 runs · BF16 + FP32 master</div>
+          <div class="caveat">Procedural episodes match official camera resolutions and visual token budgets; closed-loop simulator accuracy is not evaluated.</div>
+          <div class="more">Read the study →</div>
+        </a>
+      </div>
+
       <div class="subhead">RL and distillation on TPU v6e</div>
       <div class="grid2">
         <a class="card" href="https://ykirpichev.github.io/mopd-tpu/">
@@ -427,6 +447,7 @@
           <h3>ML systems</h3>
           <p>Inference engines, KV caches, kernels, accelerators, and the economics of serving at scale.</p>
           <ul class="links">
+            <li><a href="https://ykirpichev.github.io/alpamayo2-tpu-vs-h100/"><span class="n">Study</span>Alpamayo 2 Edge VLA finetuning on TPU v6e vs H100</a></li>
             <li><a href="https://ykirpichev.github.io/tpu-vs-h100-llm-bench/"><span class="n">Study</span>TPU v6e vs H100 serving benchmark</a></li>
             <li><a href="https://github.com/ykirpichev/dsa_topk_indexer_fp8_h64_d128_topk2048_ps64/blob/main/final_writeup.md"><span class="n">Study</span>Sparse attention kernels on B200</a></li>
             <li><a href="https://ykirpichev.github.io/dsa_topk_indexer_fp8_h64_d128_topk2048_ps64/frameworks/"><span class="n">Study</span>The same FP8 top-K indexer in four languages</a></li>
@@ -466,7 +487,7 @@
 
 <footer>
   <div class="wrap">
-    <div>Corrections welcome: open an issue on the study's repository. Last updated November 26, 2026.</div>
+    <div>Corrections welcome: open an issue on the study's repository. Last updated December 13, 2026.</div>
     <div class="byline">
       <span>Yury Kirpichev</span>
       <a href="https://github.com/ykirpichev">GitHub</a>
