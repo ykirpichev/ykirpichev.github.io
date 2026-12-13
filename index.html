@@ -143,22 +143,21 @@
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
     .study-overview {
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: stretch;
-      padding: 28px;
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center;
+      padding: 24px 26px;
     }
-    .study-overview h3 { font-size: 22px; margin: 12px 0 8px; line-height: 1.3; }
-    .study-main { display: flex; flex-direction: column; height: 100%; }
-    .study-main .cta { margin-top: auto; padding-top: 20px; }
+    .study-overview h3 { margin-top: 10px; }
+    .study-overview .result { margin-top: 14px; padding-top: 12px; }
+    .study-overview .result b { font-size: 26px; }
+    .study-overview .meta { margin-top: 8px; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .links-row a:hover { color: var(--text); }
+    .links-row .more-link { color: var(--accent); }
     .study-panel {
       background: rgba(20, 26, 38, .55);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 18px 20px;
-      display: grid; gap: 14px;
-    }
-    .study-panel h4 {
-      margin: 0; font-family: var(--mono); font-size: 12px; text-transform: uppercase;
-      letter-spacing: .07em; color: var(--dim);
+      padding: 10px 16px;
     }
     .mini-table { width: 100%; border-collapse: collapse; font-size: 14px; }
     .mini-table th:not(:first-child), .mini-table td:not(:first-child) { text-align: right; white-space: nowrap; font-family: var(--mono); }
@@ -368,40 +367,32 @@
       <div class="card study-overview">
         <div class="study-main">
           <span class="tag">VLA finetuning · TPU v6e vs H100</span>
-          <h3>Alpamayo 2 Edge on TPU v6e vs H100: 1-camera robotics and 6-camera driving</h3>
-          <p>
-            Finetuning NVIDIA's 2.6B vision-language-action models end to end on one 32 GB TPU v6e chip
-            and on one H100 80GB, with a front camera for robotics and six surround cameras for driving.
-          </p>
+          <h3>Alpamayo 2 Edge finetuning: 1-camera robotics and 6-camera driving</h3>
+          <p>NVIDIA's 2.6B vision-language-action models, finetuned end to end on one TPU v6e chip and one H100.</p>
           <div class="result">
             <b>0.16× → 0.30×</b>
-            <span>TPU v6e throughput relative to H100, going from 1 camera to 6; final losses match within 0.001</span>
+            <span>TPU v6e throughput relative to H100, from 1 camera to 6, with matching final loss</span>
           </div>
-          <div class="meta">Dec 2026 · TorchTPU · BF16 with FP32 master weights · 17 runs</div>
-          <div class="caveat">Episodes are procedural, at the official camera resolutions and token budgets; closed-loop driving is not evaluated.</div>
-          <div class="cta">
-            <a class="btn primary" href="https://ykirpichev.github.io/alpamayo2-tpu-vs-h100/">Read the study →</a>
-            <a class="btn" href="https://ykirpichev.github.io/alpamayo2-tpu-vs-h100/#examples">Inputs &amp; outputs</a>
-            <a class="btn" href="https://github.com/ykirpichev/alpamayo2-tpu-vs-h100">Code &amp; runs</a>
+          <div class="meta">Dec 2026 · TorchTPU · BF16 · 17 runs · procedural episodes, no closed-loop eval</div>
+          <div class="links-row">
+            <a class="more-link" href="https://ykirpichev.github.io/alpamayo2-tpu-vs-h100/">Read the study →</a>
+            <a href="https://ykirpichev.github.io/alpamayo2-tpu-vs-h100/#examples">Inputs &amp; outputs</a>
+            <a href="https://github.com/ykirpichev/alpamayo2-tpu-vs-h100">Code &amp; runs</a>
           </div>
         </div>
 
         <div class="study-panel">
-          <h4>Measured, one chip each · samples/s</h4>
           <table class="mini-table">
             <thead>
-              <tr><th></th><th>1 camera</th><th>6 cameras</th></tr>
+              <tr><th>samples/s per chip</th><th>1 camera</th><th>6 cameras</th></tr>
             </thead>
             <tbody>
-              <tr><td>Visual tokens</td><td>1,233</td><td>2,892</td></tr>
               <tr><td>H100 80GB</td><td><strong>10.24</strong></td><td><strong>2.91</strong></td></tr>
               <tr><td>TPU v6e</td><td><strong>1.67</strong></td><td><strong>0.87</strong></td></tr>
               <tr><td>TPU / H100</td><td><strong>0.16×</strong></td><td><strong>0.30×</strong></td></tr>
-              <tr><td>XLA compile gain</td><td>+12.9%</td><td>+32.7%</td></tr>
               <tr><td>Final loss gap</td><td>0.0007</td><td>0.00014</td></tr>
             </tbody>
           </table>
-          <div class="caveat">Six cameras cut H100 throughput 3.6× but TPU only 1.9×: heavier compute hides the host-side optimizer step. With batch tuning the 1-camera TPU figure projects to 2.38 (0.23×).</div>
         </div>
       </div>
     </div>
