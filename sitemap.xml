@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ykirpichev.github.io/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/alpamayo2-tpu-vs-h100/</loc>
@@ -10,7 +10,6 @@
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/</loc>
-    <lastmod>2026-10-12</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/async-vs-sync-rl-tpu/</loc>
@@ -19,5 +18,14 @@
   <url>
     <loc>https://ykirpichev.github.io/tpu-vs-h100-llm-bench/</loc>
     <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/mopd-tpu/</loc>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/dsa_topk_indexer_fp8_h64_d128_topk2048_ps64/frameworks/</loc>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/dsa_sparse_attention_h16_ckv512_kpe64_topk2048_ps64/frameworks/</loc>
   </url>
 </urlset>
