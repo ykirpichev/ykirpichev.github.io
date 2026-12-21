@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ykirpichev.github.io/sitemap.xml
-Sitemap: https://ykirpichev.github.io/llm-book-site/sitemap.xml
+Sitemap: https://ykirpichev.github.io/sitemap-index.xml
