@@ -109,5 +109,5 @@ https://ykirpichev.github.io/llm-book-site/94-from-a-pytorch-graph-to-a-compiled
 https://ykirpichev.github.io/llm-book-site/95-learning-the-geometry-of-retrieval.html
 https://ykirpichev.github.io/llm-book-site/96-privacy-robustness-and-the-training-record.html
 https://ykirpichev.github.io/llm-book-site/part-15.html
-https://ykirpichev.github.io/llm-book-site/97-building-booklm-from-corpus-to-checkpoint.html
+https://ykirpichev.github.io/llm-book-site/97-adapting-a-pretrained-decoder-and-verifying-its-checkpoint.html
 https://ykirpichev.github.io/llm-book-site/98-an-executable-research-record.html
